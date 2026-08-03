@@ -1273,3 +1273,580 @@ a {
         font-size: 2rem;
     }
 }
+
+/* ==================== WORK / ABOUT / CONTACT PAGE STYLES ==================== */
+.loading-container {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-words h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+}
+
+.loading-words h2 .dot::after {
+    content: '';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+}
+
+/* Hamburger Button (Work Pages) */
+.btn-hamburger {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 10000;
+}
+
+.btn-click {
+    cursor: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-bars {
+    width: 30px;
+    height: 2px;
+    background: var(--light);
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.btn-bars::before,
+.btn-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--light);
+    transition: transform 0.3s ease;
+}
+
+.btn-bars::before { top: -8px; }
+.btn-bars::after { bottom: -8px; width: 20px; }
+
+.btn-text {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light);
+}
+
+.btn-text-inner {
+    color: var(--light);
+}
+
+/* Fixed Nav Overlay */
+.fixed-nav {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 29, 32, 0.97);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.fixed-nav.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fixed-nav-inner {
+    text-align: center;
+}
+
+.fixed-nav .links-wrap {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.fixed-nav .links-wrap a {
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--light);
+    transition: opacity 0.3s ease;
+}
+
+.fixed-nav .links-wrap a:hover {
+    opacity: 0.6;
+}
+
+.fixed-nav .socials h5 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    margin-bottom: 1rem;
+}
+
+.fixed-nav .socials ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.fixed-nav .socials ul a {
+    font-size: 0.875rem;
+    color: var(--light);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.fixed-nav .socials ul a:hover {
+    opacity: 1;
+}
+
+/* Nav Bar (Work Pages) */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+    z-index: 500;
+    mix-blend-mode: difference;
+}
+
+.nav-bar .logo a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.nav-bar .logo a span {
+    opacity: 0.5;
+}
+
+.nav-bar .links-wrap {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-bar .links-wrap a {
+    font-size: 0.875rem;
+    color: var(--light);
+    position: relative;
+}
+
+.nav-bar .links-wrap a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s ease;
+}
+
+.nav-bar .links-wrap a:hover::after {
+    width: 100%;
+}
+
+/* Section & Container */
+.section {
+    position: relative;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.container.medium {
+    max-width: 800px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.flex-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* About & Contact Pages */
+.about-header,
+.contact-header {
+    padding: 12rem 2rem 4rem;
+    background: var(--dark);
+}
+
+.about-header h1,
+.contact-header h1 {
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--light);
+}
+
+.about-content,
+.contact-content {
+    padding: 6rem 2rem;
+    background: var(--dark);
+    color: var(--light);
+}
+
+.about-content p,
+.contact-content p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    color: rgba(241, 241, 241, 0.8);
+}
+
+.about-skills {
+    padding: 4rem 2rem 8rem;
+    background: var(--dark);
+    color: var(--light);
+}
+
+.about-skills h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 3rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.skill-item {
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.skill-item:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.skill-item h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+}
+
+.skill-item p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--light);
+}
+
+/* Contact Links */
+.contact-links {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.contact-links li {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.contact-links li:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.contact-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    transition: padding-left 0.4s ease;
+}
+
+.contact-links a:hover {
+    padding-left: 1rem;
+}
+
+.contact-links .arrow {
+    transition: transform 0.3s ease;
+}
+
+.contact-links a:hover .arrow {
+    transform: translate(5px, -5px);
+}
+
+/* Footer Rounded Div */
+.footer-rounded-div {
+    position: relative;
+    background: var(--dark);
+}
+
+.rounded-div-wrap {
+    position: relative;
+    height: 80px;
+    overflow: hidden;
+}
+
+.rounded-div {
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    width: 110%;
+    height: 300px;
+    background: var(--dark);
+    border-radius: 50% 50% 0 0;
+}
+
+/* Footer (Work/About/Contact Pages) */
+.footer-wrap {
+    position: relative;
+    background: var(--dark);
+}
+
+.footer-wrap .footer {
+    padding: 4rem 0;
+    color: var(--light);
+}
+
+.footer-wrap .footer .container .row {
+    margin-bottom: 2rem;
+}
+
+.footer-wrap .footer h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--light);
+}
+
+.footer-wrap .footer h2 span {
+    display: inline;
+}
+
+.arrow {
+    margin-bottom: 1rem;
+    color: var(--light);
+}
+
+.arrow svg {
+    vertical-align: middle;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+}
+
+.btn-round a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--light);
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--light);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+    text-decoration: none;
+}
+
+.btn-round a .btn-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--light);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+    z-index: 0;
+}
+
+.btn-round a:hover .btn-fill {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.btn-round a .btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-round a:hover {
+    color: var(--dark);
+}
+
+.btn-normal a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    color: var(--light);
+    position: relative;
+    text-decoration: none;
+}
+
+.btn-normal a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+}
+
+.btn-normal a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.btn-fixed {
+    margin: 2rem 0;
+}
+
+.stripe {
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin-bottom: 2rem;
+}
+
+/* Bottom Footer */
+.bottom-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bottom-footer .credits,
+.bottom-footer .time {
+    margin-right: 4rem;
+}
+
+.bottom-footer h5,
+.footer-wrap .footer h5 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+.bottom-footer p {
+    font-size: 0.875rem;
+    color: var(--light);
+}
+
+.footer-wrap .socials ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-wrap .socials ul a {
+    font-size: 0.875rem;
+    color: var(--light);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-wrap .socials ul a:hover {
+    opacity: 1;
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.overlay-gradient {
+    background: linear-gradient(to top, rgba(28, 29, 32, 0.8), transparent);
+}
+
+/* Work Page Thumbnail */
+.work-thumbnail {
+    width: 100%;
+    padding: 0 2rem;
+    margin-bottom: 2rem;
+}
+
+.work-thumbnail img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Responsive for work/about/contact */
+@media (max-width: 768px) {
+    .nav-bar .links-wrap {
+        display: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-footer {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .fixed-nav .links-wrap a {
+        font-size: 2rem;
+    }
+
+    .contact-links a {
+        font-size: 1.5rem;
+    }
+}

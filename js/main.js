@@ -1,27 +1,41 @@
 // ==================== LOADING SCREEN ====================
 (function() {
     const loader = document.getElementById('loader');
+    const loadingContainer = document.querySelector('.loading-container');
     const words = document.querySelectorAll('.loader-word');
     let index = 0;
 
-    function showWord() {
-        words.forEach(w => w.classList.remove('active'));
-        
-        if (index < words.length) {
-            words[index].classList.add('active');
-            index++;
-            setTimeout(showWord, 450);
-        } else {
-            setTimeout(() => {
-                loader.classList.add('hidden');
-                document.body.classList.remove('no-scroll');
-                revealElements();
-            }, 200);
+    // Index page loader (multilingual words)
+    if (loader && words.length > 0) {
+        function showWord() {
+            words.forEach(w => w.classList.remove('active'));
+            if (index < words.length) {
+                words[index].classList.add('active');
+                index++;
+                setTimeout(showWord, 450);
+            } else {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    document.body.classList.remove('no-scroll');
+                    revealElements();
+                }, 200);
+            }
         }
+        document.body.classList.add('no-scroll');
+        setTimeout(showWord, 300);
     }
-
-    document.body.classList.add('no-scroll');
-    setTimeout(showWord, 300);
+    // Work/About/Contact page loader
+    else if (loadingContainer) {
+        document.body.classList.add('no-scroll');
+        setTimeout(() => {
+            loadingContainer.style.opacity = '0';
+            loadingContainer.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                loadingContainer.style.display = 'none';
+                document.body.classList.remove('no-scroll');
+            }, 500);
+        }, 800);
+    }
 })();
 
 // ==================== REVEAL ON SCROLL ====================
@@ -107,6 +121,7 @@ function revealElements() {
 
 // ==================== HAMBURGER MENU ====================
 (function() {
+    // Index page hamburger
     const hamburger = document.getElementById('hamburgerBtn');
     const navMenuBtn = document.getElementById('navMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
@@ -133,6 +148,24 @@ function revealElements() {
     mobileLinks.forEach(link => {
         link.addEventListener('click', closeNav);
     });
+
+    // Work/About/Contact page hamburger
+    const btnHamburger = document.querySelector('.btn-hamburger');
+    const fixedNav = document.querySelector('.fixed-nav');
+
+    if (btnHamburger && fixedNav) {
+        btnHamburger.addEventListener('click', () => {
+            fixedNav.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+
+        fixedNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                fixedNav.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+    }
 })();
 
 // ==================== GALLERY DUPLICATE FOR INFINITE SCROLL ====================
