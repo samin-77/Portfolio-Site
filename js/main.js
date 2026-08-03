@@ -237,7 +237,7 @@ function initAnimations() {
         });
     }
 
-    const heroPhoto = document.querySelector('.hero-photo-wrapper');
+    const heroPhoto = document.querySelector('.hero-photo');
     if (heroPhoto) {
         gsap.to(heroPhoto, {
             y: 80,
