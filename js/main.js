@@ -5,6 +5,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let lenis;
 function initLenis() {
     if (prefersReducedMotion || typeof Lenis === 'undefined') return;
+    if (lenis) lenis.destroy();
     lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -25,14 +26,33 @@ initLenis();
 
     const hasVisited = sessionStorage.getItem('hasVisited');
 
+    function hideLoader(el) {
+        if (!el) return;
+        if (el.id === 'loader') {
+            el.classList.add('hidden');
+        } else {
+            el.style.display = 'none';
+        }
+        document.body.classList.remove('no-scroll');
+        sessionStorage.setItem('hasVisited', '1');
+        initAnimations();
+    }
+
+    // Safety: always hide loader after 3s max
+    function safetyHide() {
+        setTimeout(() => {
+            if (loader && !loader.classList.contains('hidden')) hideLoader(loader);
+            if (loadingContainer && loadingContainer.style.display !== 'none') hideLoader(loadingContainer);
+        }, 3000);
+    }
+
     // Index page loader
     if (loader && words.length > 0) {
         if (hasVisited) {
-            loader.classList.add('hidden');
-            document.body.classList.remove('no-scroll');
-            initAnimations();
+            hideLoader(loader);
         } else {
             document.body.classList.add('no-scroll');
+            safetyHide();
             function showWord() {
                 words.forEach(w => w.classList.remove('active'));
                 if (index < words.length) {
@@ -40,12 +60,7 @@ initLenis();
                     index++;
                     setTimeout(showWord, 400);
                 } else {
-                    setTimeout(() => {
-                        loader.classList.add('hidden');
-                        document.body.classList.remove('no-scroll');
-                        sessionStorage.setItem('hasVisited', '1');
-                        initAnimations();
-                    }, 300);
+                    setTimeout(() => hideLoader(loader), 300);
                 }
             }
             setTimeout(showWord, 400);
@@ -53,23 +68,17 @@ initLenis();
     // Sub-page loader
     } else if (loadingContainer) {
         if (hasVisited) {
-            loadingContainer.style.display = 'none';
-            document.body.classList.remove('no-scroll');
-            initAnimations();
+            hideLoader(loadingContainer);
         } else {
             document.body.classList.add('no-scroll');
+            safetyHide();
             const lh2 = loadingContainer.querySelector('h2');
             if (lh2) lh2.classList.add('active');
             setTimeout(() => {
                 loadingContainer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
                 loadingContainer.style.opacity = '0';
                 loadingContainer.style.transform = 'scale(1.05)';
-                setTimeout(() => {
-                    loadingContainer.style.display = 'none';
-                    document.body.classList.remove('no-scroll');
-                    sessionStorage.setItem('hasVisited', '1');
-                    initAnimations();
-                }, 600);
+                setTimeout(() => hideLoader(loadingContainer), 600);
             }, 1000);
         }
     } else {
@@ -83,7 +92,6 @@ function initAnimations() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // Once-in elements fade up
     gsap.utils.toArray('.once-in').forEach((el, i) => {
         gsap.fromTo(el,
             { opacity: 0, y: 50 },
@@ -101,7 +109,6 @@ function initAnimations() {
         );
     });
 
-    // Once-in-secondary elements
     gsap.utils.toArray('.once-in-secondary').forEach(el => {
         gsap.fromTo(el,
             { opacity: 0, y: 30 },
@@ -118,7 +125,6 @@ function initAnimations() {
         );
     });
 
-    // Work list items stagger
     const workItems = document.querySelectorAll('.work-list li, .work-listing-item');
     if (workItems.length) {
         gsap.fromTo(workItems,
@@ -137,7 +143,6 @@ function initAnimations() {
         );
     }
 
-    // Tile items stagger
     const tiles = document.querySelectorAll('.tile');
     if (tiles.length) {
         gsap.fromTo(tiles,
@@ -156,7 +161,6 @@ function initAnimations() {
         );
     }
 
-    // Gallery items
     const galleryItems = document.querySelectorAll('.gallery-item');
     if (galleryItems.length) {
         gsap.fromTo(galleryItems,
@@ -175,7 +179,6 @@ function initAnimations() {
         );
     }
 
-    // Footer reveal
     const footerTop = document.querySelector('.footer-top');
     if (footerTop) {
         gsap.fromTo(footerTop,
@@ -193,7 +196,6 @@ function initAnimations() {
         );
     }
 
-    // Horizontal gallery parallax
     const galleryRow1 = document.querySelector('.gallery-row-1');
     const galleryRow2 = document.querySelector('.gallery-row-2');
     if (galleryRow1) {
@@ -221,7 +223,6 @@ function initAnimations() {
         });
     }
 
-    // Hero name parallax
     const heroName = document.querySelector('.hero-name');
     if (heroName) {
         gsap.to(heroName, {
@@ -236,7 +237,6 @@ function initAnimations() {
         });
     }
 
-    // Profile photo parallax
     const heroPhoto = document.querySelector('.hero-photo-wrapper');
     if (heroPhoto) {
         gsap.to(heroPhoto, {
@@ -251,7 +251,6 @@ function initAnimations() {
         });
     }
 
-    // Intro text split lines animation
     const introH2 = document.querySelector('.intro-left h2');
     if (introH2) {
         gsap.fromTo(introH2,
@@ -292,48 +291,25 @@ function initAnimations() {
     function animate() {
         cx += (mx - cx) * 0.15;
         cy += (my - cy) * 0.15;
-
-        if (cursor) {
-            cursor.style.left = cx + 'px';
-            cursor.style.top = cy + 'px';
-        }
-        if (cursorText) {
-            cursorText.style.left = mx + 'px';
-            cursorText.style.top = my + 'px';
-        }
-        if (cursorImage) {
-            cursorImage.style.left = mx + 'px';
-            cursorImage.style.top = my + 'px';
-        }
-
+        if (cursor) { cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px'; }
+        if (cursorText) { cursorText.style.left = mx + 'px'; cursorText.style.top = my + 'px'; }
+        if (cursorImage) { cursorImage.style.left = mx + 'px'; cursorImage.style.top = my + 'px'; }
         requestAnimationFrame(animate);
     }
     animate();
 
-    // Hover effects on links and buttons
     function bindCursorHovers() {
         document.querySelectorAll('a, button, .nav-menu-btn, .btn-click').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor?.classList.add('hover');
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor?.classList.remove('hover');
-            });
+            el.addEventListener('mouseenter', () => cursor?.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor?.classList.remove('hover'));
         });
-
-        // Cursor image preview on work items
         document.querySelectorAll('.work-list li, .tile, .work-items li, .work-listing-item').forEach(item => {
             const img = item.getAttribute('data-image');
             item.addEventListener('mouseenter', () => {
                 cursor?.classList.add('hover');
                 cursorImage?.classList.add('show');
-                if (cursorImage && img) {
-                    cursorImage.innerHTML = '<img src="' + img + '" alt="">';
-                }
-                if (cursorText) {
-                    cursorText.classList.add('show');
-                    cursorText.textContent = 'View';
-                }
+                if (cursorImage && img) cursorImage.innerHTML = '<img src="' + img + '" alt="">';
+                if (cursorText) { cursorText.classList.add('show'); cursorText.textContent = 'View'; }
             });
             item.addEventListener('mouseleave', () => {
                 cursor?.classList.remove('hover');
@@ -352,6 +328,8 @@ function initAnimations() {
 
     function bindMagnetic() {
         document.querySelectorAll('.magnetic').forEach(btn => {
+            if (btn._magneticBound) return;
+            btn._magneticBound = true;
             const strength = parseInt(btn.getAttribute('data-strength')) || 30;
             const textStrength = parseInt(btn.getAttribute('data-strength-text')) || 15;
 
@@ -359,33 +337,17 @@ function initAnimations() {
                 const rect = btn.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
-
                 if (typeof gsap !== 'undefined') {
-                    gsap.to(btn, {
-                        x: x * strength / 100,
-                        y: y * strength / 100,
-                        duration: 0.3,
-                        ease: 'power2.out'
-                    });
+                    gsap.to(btn, { x: x * strength / 100, y: y * strength / 100, duration: 0.3, ease: 'power2.out' });
                     const text = btn.querySelector('.btn-text-inner, span');
-                    if (text) {
-                        gsap.to(text, {
-                            x: x * textStrength / 100,
-                            y: y * textStrength / 100,
-                            duration: 0.3,
-                            ease: 'power2.out'
-                        });
-                    }
+                    if (text) gsap.to(text, { x: x * textStrength / 100, y: y * textStrength / 100, duration: 0.3, ease: 'power2.out' });
                 }
             });
-
             btn.addEventListener('mouseleave', () => {
                 if (typeof gsap !== 'undefined') {
                     gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
                     const text = btn.querySelector('.btn-text-inner, span');
-                    if (text) {
-                        gsap.to(text, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
-                    }
+                    if (text) gsap.to(text, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
                 }
             });
         });
@@ -396,71 +358,68 @@ function initAnimations() {
 
 // ==================== HAMBURGER MENU ====================
 (function() {
-    function bindHamburger() {
-        // Index page hamburger
-        const hamburger = document.getElementById('hamburgerBtn');
-        const navMenuBtn = document.getElementById('navMenuBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    // Index page hamburger — only bind once
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navMenuBtn = document.getElementById('navMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
 
-        function openNav() {
-            hamburger?.classList.add('active');
-            mobileNav?.classList.add('active');
-            document.body.classList.add('no-scroll');
-        }
+    function openMobileNav() {
+        hamburger?.classList.add('active');
+        mobileNav?.classList.add('active');
+        document.body.classList.add('no-scroll');
+    }
+    function closeMobileNav() {
+        hamburger?.classList.remove('active');
+        mobileNav?.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+    }
+    hamburger?.addEventListener('click', () => {
+        mobileNav?.classList.contains('active') ? closeMobileNav() : openMobileNav();
+    });
+    navMenuBtn?.addEventListener('click', openMobileNav);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', closeMobileNav);
+    });
 
-        function closeNav() {
-            hamburger?.classList.remove('active');
-            mobileNav?.classList.remove('active');
-            document.body.classList.remove('no-scroll');
-        }
-
-        hamburger?.addEventListener('click', () => {
-            mobileNav?.classList.contains('active') ? closeNav() : openNav();
-        });
-
-        navMenuBtn?.addEventListener('click', openNav);
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', closeNav);
-        });
-
-        // Work/About/Contact page hamburger
-        const btnHamburger = document.querySelector('.btn-hamburger');
+    // Sub-page hamburger — uses delegation, only bind once
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.btn-hamburger');
+        if (!btn) return;
         const fixedNav = document.querySelector('.fixed-nav');
         const fixedNavBack = document.querySelector('.fixed-nav-back');
+        if (!fixedNav) return;
 
-        if (btnHamburger && fixedNav) {
-            btnHamburger.addEventListener('click', () => {
-                const isActive = fixedNav.classList.contains('active');
-                if (isActive) {
-                    fixedNav.classList.remove('active');
-                    fixedNavBack?.classList.remove('active');
-                    document.body.classList.remove('no-scroll');
-                } else {
-                    fixedNav.classList.add('active');
-                    fixedNavBack?.classList.add('active');
-                    document.body.classList.add('no-scroll');
-                }
-            });
-
-            fixedNavBack?.addEventListener('click', () => {
-                fixedNav.classList.remove('active');
-                fixedNavBack.classList.remove('active');
-                document.body.classList.remove('no-scroll');
-            });
-
-            fixedNav.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    fixedNav.classList.remove('active');
-                    fixedNavBack?.classList.remove('active');
-                    document.body.classList.remove('no-scroll');
-                });
-            });
+        const isActive = fixedNav.classList.contains('active');
+        if (isActive) {
+            fixedNav.classList.remove('active');
+            fixedNavBack?.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        } else {
+            fixedNav.classList.add('active');
+            fixedNavBack?.classList.add('active');
+            document.body.classList.add('no-scroll');
         }
-    }
-    bindHamburger();
-    window._bindHamburger = bindHamburger;
+    });
+
+    document.addEventListener('click', e => {
+        if (e.target.closest('.fixed-nav-back')) {
+            const fixedNav = document.querySelector('.fixed-nav');
+            const fixedNavBack = document.querySelector('.fixed-nav-back');
+            fixedNav?.classList.remove('active');
+            fixedNavBack?.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        }
+    });
+
+    document.addEventListener('click', e => {
+        const link = e.target.closest('.fixed-nav a');
+        if (!link) return;
+        const fixedNav = document.querySelector('.fixed-nav');
+        const fixedNavBack = document.querySelector('.fixed-nav-back');
+        fixedNav?.classList.remove('active');
+        fixedNavBack?.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+    });
 })();
 
 // ==================== GALLERY INFINITE SCROLL ====================
@@ -493,9 +452,7 @@ function initAnimations() {
 // ==================== NAME DUPLICATE FOR SEAMLESS SCROLL ====================
 (function() {
     const track = document.querySelector('.hero-name-track');
-    if (track) {
-        track.innerHTML += track.innerHTML;
-    }
+    if (track) track.innerHTML += track.innerHTML;
 })();
 
 // ==================== WORK ITEMS STRIPE ANIMATION ====================
@@ -525,55 +482,57 @@ function initAnimations() {
     });
 })();
 
-// ==================== BARBA.JS PAGE TRANSITIONS ====================
+// ==================== BARBA.JS PAGE TRANSITIONS (CURTAIN WIPE) ====================
 (function() {
     if (typeof barba === 'undefined') return;
+
+    // Curtain element is in every HTML file, find it
+    const curtain = document.getElementById('transition-curtain');
+    if (!curtain) return;
 
     barba.init({
         preventRunning: true,
         transitions: [{
-            name: 'fade',
+            name: 'curtain',
             leave(data) {
                 return new Promise(resolve => {
-                    gsap.to(data.current.container, {
-                        opacity: 0,
-                        duration: 0.3,
-                        ease: 'power2.in',
+                    // Kill all current ScrollTriggers before transition
+                    ScrollTrigger.getAll().forEach(t => t.kill());
+                    curtain.style.transformOrigin = 'bottom';
+                    gsap.to(curtain, {
+                        scaleY: 1,
+                        duration: 0.5,
+                        ease: 'power3.inOut',
                         onComplete: resolve
                     });
                 });
             },
             enter(data) {
                 return new Promise(resolve => {
-                    gsap.fromTo(data.next.container,
-                        { opacity: 0 },
-                        {
-                            opacity: 1,
-                            duration: 0.4,
-                            ease: 'power2.out',
-                            onComplete: resolve
-                        }
-                    );
+                    // New container is hidden behind curtain — scroll to top instantly
+                    window.scrollTo(0, 0);
+                    // Reveal new container while curtain still covers screen
+                    data.next.container.style.opacity = '1';
+                    curtain.style.transformOrigin = 'top';
+                    gsap.to(curtain, {
+                        scaleY: 0,
+                        duration: 0.5,
+                        ease: 'power3.inOut',
+                        onComplete: resolve
+                    });
                 });
             },
             after(data) {
-                // Scroll to top
-                window.scrollTo(0, 0);
-                // Reinitialize animations
-                ScrollTrigger.getAll().forEach(t => t.kill());
+                // Reinitialize everything
                 initAnimations();
-                // Rebind interactive elements
                 if (window._bindCursorHovers) window._bindCursorHovers();
                 if (window._bindMagnetic) window._bindMagnetic();
-                if (window._bindHamburger) window._bindHamburger();
-                // Refresh ScrollTrigger
                 ScrollTrigger.refresh();
             }
         }],
         views: [{
             namespace: 'home',
             afterEnter() {
-                // Re-init gallery infinite scroll for index
                 const rows = document.querySelectorAll('.gallery-row');
                 rows.forEach(row => {
                     if (!row.dataset.duplicated) {

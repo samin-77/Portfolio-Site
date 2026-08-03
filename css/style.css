@@ -1901,6 +1901,17 @@ a {
     }
 }
 
+/* ==================== TRANSITION CURTAIN ==================== */
+#transition-curtain {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    z-index: 99998;
+    pointer-events: none;
+}
+
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
