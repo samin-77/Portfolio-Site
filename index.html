@@ -14,6 +14,9 @@
     <meta name="twitter:title" content="Ishfak Mahbub Samin • Full-Stack Developer">
     <meta name="twitter:description" content="Computer Science & Engineering Student | Full-Stack Developer | AI/ML & Software Engineering Enthusiast">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -44,39 +47,37 @@
     <div class="cursor-text">View</div>
     <div class="cursor-project-image"></div>
 
-
-    <!-- Mobile Nav Overlay -->
-    <div class="mobile-nav" id="mobileNav">
-        <div class="mobile-nav-inner">
-            <nav>
-                <a href="index.html" class="mobile-nav-link">Home</a>
-                <a href="about.html" class="mobile-nav-link">About</a>
-                <a href="contact.html" class="mobile-nav-link">Contact</a>
-            </nav>
-            <div class="mobile-nav-socials">
-                <a href="https://www.linkedin.com/in/ishfak-samin-dev/" target="_blank">LinkedIn</a>
-                <a href="https://www.instagram.com/icepiper._.77/" target="_blank">Instagram</a>
-                <a href="https://www.facebook.com/ishfak.mahbub.samin" target="_blank">Facebook</a>
+    <!-- Hamburger Menu Button -->
+    <div class="btn-hamburger">
+        <div class="btn-click magnetic" data-strength="50" data-strength-text="25">
+            <div class="btn-bars"></div>
+            <div class="btn-text">
+                <span class="btn-text-inner">Menu</span>
             </div>
         </div>
     </div>
 
-    <!-- Top Nav -->
-    <header class="top-nav">
-        <div class="top-nav-left">
-            <span class="copyright">©</span>
-            <span class="nav-name">Ishfak Mahbub Samin</span>
+    <!-- Fixed Nav Backdrop -->
+    <div class="fixed-nav-back"></div>
+
+    <!-- Fixed Navigation Overlay -->
+    <div class="fixed-nav">
+        <div class="fixed-nav-inner">
+            <ul class="links-wrap">
+                <li><a href="index.html" class="magnetic" data-strength="24" data-strength-text="12">Home</a></li>
+                <li><a href="about.html" class="magnetic" data-strength="24" data-strength-text="12">About</a></li>
+                <li><a href="contact.html" class="magnetic" data-strength="24" data-strength-text="12">Contact</a></li>
+            </ul>
+            <div class="socials">
+                <h5>Socials</h5>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/ishfak-samin-dev/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/icepiper._.77/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/ishfak.mahbub.samin" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Facebook</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="top-nav-right">
-            <a href="about.html" class="nav-link">About</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-            <span class="nav-menu-btn" id="navMenuBtn">Menu</span>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-    </button>
-        </div>
-    </header>
+    </div>
 
     <div data-barba="container" data-barba-namespace="home">
     <!-- ==================== HERO SECTION ==================== -->

@@ -358,30 +358,6 @@ function initAnimations() {
 
 // ==================== HAMBURGER MENU ====================
 (function() {
-    // Index page hamburger — only bind once
-    const hamburger = document.getElementById('hamburgerBtn');
-    const navMenuBtn = document.getElementById('navMenuBtn');
-    const mobileNav = document.getElementById('mobileNav');
-
-    function openMobileNav() {
-        hamburger?.classList.add('active');
-        mobileNav?.classList.add('active');
-        document.body.classList.add('no-scroll');
-    }
-    function closeMobileNav() {
-        hamburger?.classList.remove('active');
-        mobileNav?.classList.remove('active');
-        document.body.classList.remove('no-scroll');
-    }
-    hamburger?.addEventListener('click', () => {
-        mobileNav?.classList.contains('active') ? closeMobileNav() : openMobileNav();
-    });
-    navMenuBtn?.addEventListener('click', openMobileNav);
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', closeMobileNav);
-    });
-
-    // Sub-page hamburger — uses delegation, only bind once
     document.addEventListener('click', e => {
         const btn = e.target.closest('.btn-hamburger');
         if (!btn) return;
