@@ -204,18 +204,6 @@ function revealElements() {
 })();
 
 // ==================== PAGE TRANSITION ====================
-document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href && href.endsWith('.html') && !href.startsWith('http')) {
-        link.addEventListener('click', e => {
-            e.preventDefault();
-            document.body.style.opacity = '0';
-            document.body.style.transition = 'opacity 0.3s ease';
-            setTimeout(() => { window.location.href = href; }, 300);
-        });
-    }
-});
-
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.3s ease';

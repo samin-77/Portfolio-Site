@@ -9,6 +9,10 @@
     --dark: #1C1D20;
     --light: #F1F1F1;
     --gray: #767676;
+    --bg-dark: #1C1D20;
+    --bg-light: #F1F1F1;
+    --text-dark: #1C1D20;
+    --text-light: #F1F1F1;
 }
 
 html {
