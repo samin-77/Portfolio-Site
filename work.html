@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work • Ishfak Mahbub Samin</title>
+    <meta name="description" content="Selected projects by Ishfak Mahbub Samin - Full-Stack Developer">
+    <meta property="og:title" content="Work • Ishfak Mahbub Samin">
+    <meta property="og:description" content="Selected projects by Ishfak Mahbub Samin - Full-Stack Developer">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://samin-77.github.io/Portfolio-Site/work.html">
+    <meta property="og:image" content="assets/images/profile.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/@barba/core"></script>
+    <style>
+        .work-hero {
+            padding: 12rem 2rem 4rem;
+            background: var(--bg-dark);
+        }
+        .work-hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+        }
+        .work-listing {
+            padding: 4rem 2rem 8rem;
+            background: var(--bg-dark);
+        }
+        .work-listing .container {
+            max-width: 1000px;
+        }
+        .work-listing-grid {
+            display: grid;
+            gap: 0;
+        }
+        .work-listing-item {
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+        .work-listing-item:last-child {
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        .work-listing-item a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            transition: padding-left 0.4s ease;
+        }
+        .work-listing-item a:hover {
+            padding-left: 1rem;
+        }
+        .work-listing-item .work-title {
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+        .work-listing-item .work-category {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        .work-listing-tiles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .work-listing-tiles .tile {
+            display: block;
+        }
+        .work-listing-tiles .tile-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: transform 0.6s ease;
+        }
+        .work-listing-tiles .tile:hover .tile-image {
+            transform: scale(1.03);
+        }
+        .work-listing-tiles .tile-info h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 0.3rem;
+        }
+        .work-listing-tiles .tile-info p {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        @media (max-width: 768px) {
+            .work-listing-tiles {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-barba="wrapper">
+    <!-- Loading Screen -->
+    <div class="loading-container">
+        <div class="loading-words">
+            <h2 class="active">Work<div class="dot"></div></h2>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-text">View</div>
+
+    <!-- Hamburger Menu Button -->
+    <div class="btn-hamburger">
+        <div class="btn-click magnetic" data-strength="50" data-strength-text="25">
+            <div class="btn-bars"></div>
+            <div class="btn-text">
+                <span class="btn-text-inner">Menu</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Nav Backdrop -->
+    <div class="fixed-nav-back"></div>
+
+    <!-- Fixed Navigation Overlay -->
+    <div class="fixed-nav">
+        <div class="fixed-nav-inner">
+            <ul class="links-wrap">
+                <li><a href="index.html" class="magnetic" data-strength="24" data-strength-text="12">Home</a></li>
+                <li><a href="about.html" class="magnetic" data-strength="24" data-strength-text="12">About</a></li>
+                <li><a href="contact.html" class="magnetic" data-strength="24" data-strength-text="12">Contact</a></li>
+            </ul>
+            <div class="socials">
+                <h5>Socials</h5>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/ishfak-samin-dev/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/icepiper._.77/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/ishfak.mahbub.samin" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div data-barba="container" data-barba-namespace="work">
+    <!-- Main Content -->
+    <main>
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <div class="logo">
+                <a href="index.html" class="magnetic" data-strength="20" data-strength-text="10">
+                    <span>©</span> Samin
+                </a>
+            </div>
+            <ul class="links-wrap">
+                <li><a href="index.html" class="magnetic" data-strength="20" data-strength-text="10">Home</a></li>
+                <li><a href="about.html" class="magnetic" data-strength="20" data-strength-text="10">About</a></li>
+                <li><a href="contact.html" class="magnetic" data-strength="20" data-strength-text="10">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Work Hero -->
+        <header class="section work-hero">
+            <div class="container">
+                <div class="row">
+                    <div class="flex-col">
+                        <h1 class="once-in">Work</h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Work Listing -->
+        <section class="section work-listing">
+            <div class="container">
+                <div class="work-listing-grid">
+                    <div class="work-listing-item once-in">
+                        <a href="work1.html">
+                            <span class="work-title">BRACU CSE Playlist Portal</span>
+                            <span class="work-category">Full Stack Development</span>
+                        </a>
+                    </div>
+                    <div class="work-listing-item once-in">
+                        <a href="work2.html">
+                            <span class="work-title">TactIQ – FIFA World Cup 2026</span>
+                            <span class="work-category">Full Stack Development</span>
+                        </a>
+                    </div>
+                    <div class="work-listing-item once-in">
+                        <a href="work3.html">
+                            <span class="work-title">Global Treasure Hunt</span>
+                            <span class="work-category">Web Application</span>
+                        </a>
+                    </div>
+                    <div class="work-listing-item once-in">
+                        <a href="work4.html">
+                            <span class="work-title">Library Platform</span>
+                            <span class="work-category">Full Stack Development</span>
+                        </a>
+                    </div>
+                    <div class="work-listing-item once-in">
+                        <a href="work5.html">
+                            <span class="work-title">Weather App</span>
+                            <span class="work-category">Frontend Development</span>
+                        </a>
+                    </div>
+                    <div class="work-listing-item once-in">
+                        <a href="work6.html">
+                            <span class="work-title">DriveFleet Car Rental</span>
+                            <span class="work-category">Full Stack Application</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tiles -->
+                <div class="work-listing-tiles">
+                    <a href="work1.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%201/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>BRAC CSE Playlist Portal</h3>
+                            <p>Full Stack Development • 2026</p>
+                        </div>
+                    </a>
+                    <a href="work2.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%202/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>TactIQ – FIFA World Cup 2026</h3>
+                            <p>Full Stack Development • 2026</p>
+                        </div>
+                    </a>
+                    <a href="work3.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%203/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>Global Treasure Hunt</h3>
+                            <p>Web Application • 2026</p>
+                        </div>
+                    </a>
+                    <a href="work4.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%204/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>Library Platform</h3>
+                            <p>Full Stack Development • 2025</p>
+                        </div>
+                    </a>
+                    <a href="work5.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%205/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>Weather App</h3>
+                            <p>Frontend Development • 2026</p>
+                        </div>
+                    </a>
+                    <a href="work6.html" class="tile once-in">
+                        <div class="tile-image" style="background-image: url('assets/images/project%206/screenshot-1.png');"></div>
+                        <div class="tile-info">
+                            <h3>DriveFleet Car Rental</h3>
+                            <p>Full Stack Application • 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer-wrap">
+            <footer class="section footer">
+                <div class="container medium">
+                    <div class="row">
+                        <div class="flex-col">
+                            <h2><span>Let's work </span><span>together</span></h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="flex-col">
+                            <div class="btn btn-round">
+                                <a href="contact.html" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                                    <div class="btn-fill"></div>
+                                    <span class="btn-text">
+                                        <span class="btn-text-inner">Get in touch</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
