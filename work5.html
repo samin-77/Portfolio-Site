@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio Website • Ishfak Mahbub Samin</title>
+    <meta name="description" content="A modern responsive portfolio showcasing projects, technical skills, achievements, and contact information.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .work-hero {
+            padding: 10rem 2rem 4rem;
+            background: var(--bg-dark);
+        }
+        .work-hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+        }
+        .work-meta {
+            padding: 4rem 2rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+        .work-meta .container {
+            max-width: 1000px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .meta-item h5 {
+            font-size: 0.75rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+        .meta-item p {
+            font-size: 1rem;
+        }
+        .work-description {
+            padding: 4rem 2rem 8rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+        .work-description .container {
+            max-width: 1000px;
+        }
+        .work-description p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .tech-stack {
+            margin-top: 3rem;
+        }
+        .tech-stack h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .tech-tag {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        .tech-tag:hover {
+            background: var(--text-dark);
+            color: var(--text-light);
+            border-color: var(--text-dark);
+        }
+        .work-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .work-navigation {
+            padding: 4rem 2rem;
+            background: var(--bg-dark);
+        }
+        .work-navigation .container {
+            max-width: 1000px;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+        }
+        .nav-links a {
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+        @media (max-width: 768px) {
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-container">
+        <div class="loading-words">
+            <h2 class="active">Personal Portfolio Website<div class="dot"></div></h2>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-text">View</div>
+
+    <!-- Hamburger Menu Button -->
+    <div class="btn-hamburger">
+        <div class="btn-click magnetic" data-strength="50" data-strength-text="25">
+            <div class="btn-bars"></div>
+            <div class="btn-text">
+                <span class="btn-text-inner">Menu</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Navigation Overlay -->
+    <div class="fixed-nav">
+        <div class="fixed-nav-inner">
+            <ul class="links-wrap">
+                <li><a href="index.html" class="magnetic" data-strength="24" data-strength-text="12">Home</a></li>
+                <li><a href="about.html" class="magnetic" data-strength="24" data-strength-text="12">About</a></li>
+                <li><a href="contact.html" class="magnetic" data-strength="24" data-strength-text="12">Contact</a></li>
+            </ul>
+            <div class="socials">
+                <h5>Socials</h5>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/ishfak-samin-dev/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/icepiper._.77/" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/ishfak.mahbub.samin" target="_blank" class="magnetic" data-strength="20" data-strength-text="10">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <div class="logo">
+                <a href="index.html" class="magnetic" data-strength="20" data-strength-text="10">
+                    <span>©</span> Samin
+                </a>
+            </div>
+            <ul class="links-wrap">
+                <li><a href="index.html" class="magnetic" data-strength="20" data-strength-text="10">Home</a></li>
+                <li><a href="about.html" class="magnetic" data-strength="20" data-strength-text="10">About</a></li>
+                <li><a href="contact.html" class="magnetic" data-strength="20" data-strength-text="10">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Work Hero -->
+        <header class="section work-hero">
+            <div class="container">
+                <div class="row">
+                    <div class="flex-col">
+                        <h1 class="once-in">Personal Portfolio Website</h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Work Meta -->
+        <section class="section work-meta">
+            <div class="container">
+                <div class="meta-grid">
+                    <div class="meta-item once-in">
+                        <h5>Category</h5>
+                        <p>Frontend Development</p>
+                    </div>
+                    <div class="meta-item once-in">
+                        <h5>Year</h5>
+                        <p>2026</p>
+                    </div>
+                    <div class="meta-item once-in">
+                        <h5>Role</h5>
+                        <p>Developer</p>
+                    </div>
+                </div>
+                <div class="work-image" style="background-image: url('assets/images/project%205/Screenshot%202026-08-03%20at%2010.33.03%20AM.png');"></div>
+                <div class="work-image" style="background-image: url('assets/images/project%205/Screenshot%202026-08-03%20at%2010.33.11%20AM.png');"></div>
+            </div>
+        </section>
+
+        <!-- Work Description -->
+        <section class="section work-description">
+            <div class="container">
+                <p class="once-in">A modern responsive portfolio showcasing projects, technical skills, achievements, and contact information.</p>
+                
+                <div class="tech-stack once-in">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">GSAP</span>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="https://samin-77.github.io/Weather-App/" target="_blank" class="tech-tag" style="text-decoration: none; display: inline-block;">Visit Website ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Navigation -->
+        <section class="section work-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="work4.html" class="magnetic" data-strength="25" data-strength-text="15">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="11.23 14 2 14 2 4.77" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="2" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        Previous project
+                    </a>
+                    <a href="work6.html" class="magnetic" data-strength="25" data-strength-text="15">
+                        Next project
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="2.77 0 12 0 12 9.23" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="12" y1="0" x2="0" y2="12" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer-wrap">
+            <footer class="section footer">
+                <div class="container medium">
+                    <div class="row">
+                        <div class="flex-col">
+                            <h2><span>Let's work </span><span>together</span></h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="flex-col">
+                            <div class="btn btn-round">
+                                <a href="contact.html" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                                    <div class="btn-fill"></div>
+                                    <span class="btn-text">
+                                        <span class="btn-text-inner">Get in touch</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
