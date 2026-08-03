@@ -137,10 +137,11 @@ a {
 .hero {
     position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 600px;
+    min-height: 115vh;
+    display: flex;
+    align-items: center;
     overflow: hidden;
-    background: #e8e8e8;
+    background: var(--gray);
 }
 
 /* Hero Nav Bar */
@@ -158,9 +159,7 @@ a {
 
 .hero-nav-left {
     font-size: 0.85rem;
-    color: var(--dark);
-    mix-blend-mode: difference;
-    filter: invert(1);
+    color: var(--light);
 }
 
 .hero-nav-copyright {
@@ -174,9 +173,7 @@ a {
 
 .hero-nav-right a {
     font-size: 0.85rem;
-    color: var(--dark);
-    mix-blend-mode: difference;
-    filter: invert(1);
+    color: var(--light);
     position: relative;
 }
 
@@ -195,25 +192,32 @@ a {
     width: 100%;
 }
 
-/* Full-bleed Photo */
+/* Photo — covers full width, centered, bleeds top/bottom */
 .hero-photo {
     position: absolute;
-    inset: 0;
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 110%;
     z-index: 1;
+    overflow: hidden;
 }
 
 .hero-photo img {
-    width: 100%;
+    width: auto;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-/* Floating Location Badge */
+/* Floating Location Badge — left side, vertically centered */
 .hero-location {
     position: absolute;
     left: 3rem;
-    bottom: 22%;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 5;
     display: flex;
     align-items: center;
@@ -230,33 +234,32 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.15);
     flex-shrink: 0;
 }
 
 .hero-location-icon svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 }
 
 .hero-location-text {
     display: flex;
     flex-direction: column;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     line-height: 1.3;
     letter-spacing: 0.02em;
 }
 
-/* Floating Tagline */
+/* Floating Tagline — right side, aligned with location badge */
 .hero-tagline {
     position: absolute;
     right: 5%;
     top: 55%;
     z-index: 5;
-    text-align: right;
     color: var(--light);
 }
 
@@ -265,7 +268,6 @@ a {
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: -0.02em;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .hero-arrow {
@@ -277,42 +279,48 @@ a {
     vertical-align: middle;
 }
 
-/* Giant Name */
+/* Giant Name — sits at bottom, overlaps photo, bleeds off edges */
 .hero-name-wrap {
     position: absolute;
-    bottom: 0;
+    bottom: 15vh;
     left: 0;
     width: 100%;
     z-index: 5;
     overflow: visible;
     pointer-events: none;
-    line-height: 0.8;
 }
 
 .hero-name {
-    font-size: clamp(6rem, 16vw, 16rem);
+    font-size: max(9em, 15vw);
     font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.82;
+    letter-spacing: -0.04em;
+    line-height: 1;
     white-space: nowrap;
     color: var(--light);
-    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.2);
     /* Bleed off both edges */
     width: max-content;
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    padding-bottom: 0.5rem;
 }
 
 /* Hero responsive */
 @media (max-width: 768px) {
+    .hero {
+        min-height: 100vh;
+        align-items: flex-end;
+        padding-bottom: 4rem;
+    }
     .hero-nav {
         padding: 1.5rem;
     }
+    .hero-photo {
+        top: -5%;
+        height: 105%;
+    }
     .hero-location {
         left: 1.5rem;
-        bottom: 25%;
+        top: 50%;
         padding: 0.75rem 1.25rem;
     }
     .hero-location-text {
@@ -325,8 +333,11 @@ a {
     .hero-tagline p {
         font-size: 1.1rem;
     }
+    .hero-name-wrap {
+        bottom: 33vh;
+    }
     .hero-name {
-        font-size: clamp(3.5rem, 14vw, 7rem);
+        font-size: max(5em, 12vw);
     }
     .hero-nav-right {
         gap: 1.5rem;
@@ -344,7 +355,7 @@ a {
         display: none;
     }
     .hero-name {
-        font-size: clamp(2.5rem, 14vw, 5rem);
+        font-size: max(3em, 14vw);
     }
 }
 
