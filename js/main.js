@@ -179,7 +179,7 @@ function initAnimations() {
         );
     }
 
-    const footerTop = document.querySelector('.footer-top');
+    const footerTop = document.querySelector('.footer-heading-row');
     if (footerTop) {
         gsap.fromTo(footerTop,
             { opacity: 0, y: 40 },
@@ -225,30 +225,53 @@ function initAnimations() {
 
     const heroName = document.querySelector('.hero-name');
     if (heroName) {
-        gsap.to(heroName, {
-            x: -200,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1
+        gsap.fromTo(heroName,
+            { opacity: 0, y: 60 },
+            {
+                opacity: 1, y: 0,
+                duration: 1.2,
+                ease: 'power3.out',
+                delay: 0.3
             }
-        });
+        );
     }
 
-    const heroPhoto = document.querySelector('.hero-photo');
-    if (heroPhoto) {
-        gsap.to(heroPhoto, {
-            y: 80,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1
+    const heroLocation = document.querySelector('.hero-location');
+    if (heroLocation) {
+        gsap.fromTo(heroLocation,
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1, x: 0,
+                duration: 0.8,
+                ease: 'power2.out',
+                delay: 0.5
             }
-        });
+        );
+    }
+
+    const heroTagline = document.querySelector('.hero-tagline');
+    if (heroTagline) {
+        gsap.fromTo(heroTagline,
+            { opacity: 0, x: 30 },
+            {
+                opacity: 1, x: 0,
+                duration: 0.8,
+                ease: 'power2.out',
+                delay: 0.5
+            }
+        );
+    }
+
+    const heroPhotoEl = document.querySelector('.hero-photo img');
+    if (heroPhotoEl) {
+        gsap.fromTo(heroPhotoEl,
+            { scale: 1.1 },
+            {
+                scale: 1,
+                duration: 1.5,
+                ease: 'power2.out'
+            }
+        );
     }
 
     const introH2 = document.querySelector('.intro-left h2');
@@ -274,13 +297,11 @@ function initAnimations() {
     if (prefersReducedMotion || 'ontouchstart' in window) {
         document.querySelector('.cursor')?.remove();
         document.querySelector('.cursor-text')?.remove();
-        document.querySelector('.cursor-project-image')?.remove();
         return;
     }
 
     const cursor = document.querySelector('.cursor');
     const cursorText = document.querySelector('.cursor-text');
-    const cursorImage = document.querySelector('.cursor-project-image');
     let mx = 0, my = 0, cx = 0, cy = 0;
 
     document.addEventListener('mousemove', e => {
@@ -293,29 +314,14 @@ function initAnimations() {
         cy += (my - cy) * 0.15;
         if (cursor) { cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px'; }
         if (cursorText) { cursorText.style.left = mx + 'px'; cursorText.style.top = my + 'px'; }
-        if (cursorImage) { cursorImage.style.left = mx + 'px'; cursorImage.style.top = my + 'px'; }
         requestAnimationFrame(animate);
     }
     animate();
 
     function bindCursorHovers() {
-        document.querySelectorAll('a, button, .nav-menu-btn, .btn-click').forEach(el => {
+        document.querySelectorAll('a, button, .btn-click').forEach(el => {
             el.addEventListener('mouseenter', () => cursor?.classList.add('hover'));
             el.addEventListener('mouseleave', () => cursor?.classList.remove('hover'));
-        });
-        document.querySelectorAll('.work-list li, .tile, .work-items li, .work-listing-item').forEach(item => {
-            const img = item.getAttribute('data-image');
-            item.addEventListener('mouseenter', () => {
-                cursor?.classList.add('hover');
-                cursorImage?.classList.add('show');
-                if (cursorImage && img) cursorImage.innerHTML = '<img src="' + img + '" alt="">';
-                if (cursorText) { cursorText.classList.add('show'); cursorText.textContent = 'View'; }
-            });
-            item.addEventListener('mouseleave', () => {
-                cursor?.classList.remove('hover');
-                cursorImage?.classList.remove('show');
-                cursorText?.classList.remove('show');
-            });
         });
     }
     bindCursorHovers();
@@ -426,19 +432,35 @@ function initAnimations() {
 })();
 
 // ==================== NAME DUPLICATE FOR SEAMLESS SCROLL ====================
-(function() {
-    const track = document.querySelector('.hero-name-track');
-    if (track) track.innerHTML += track.innerHTML;
-})();
+// Removed — name is now static/oversized, not a marquee
 
-// ==================== WORK ITEMS STRIPE ANIMATION ====================
+// ==================== WORK LIST HOVER (SIBLING DIMMING + PREVIEW PANEL) ====================
 (function() {
-    document.querySelectorAll('.work-list li').forEach(li => {
-        li.addEventListener('mouseenter', () => {
-            const stripe = li.querySelector('.stripe');
-            if (stripe && typeof gsap !== 'undefined') {
-                gsap.to(stripe, { scaleX: 1, duration: 0.4, ease: 'power2.out' });
+    const workList = document.querySelector('.work-list');
+    const previewPanel = document.querySelector('.work-preview-panel');
+    const previewImage = document.querySelector('.work-preview-image');
+    if (!workList || !previewPanel) return;
+
+    const items = workList.querySelectorAll('li');
+
+    items.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            workList.classList.add('has-hover');
+            items.forEach(li => {
+                if (li !== item) li.classList.add('dimmed');
+                else li.classList.remove('dimmed');
+            });
+            const img = item.getAttribute('data-image');
+            if (img && previewImage) {
+                previewImage.style.backgroundImage = 'url(' + img + ')';
             }
+            previewPanel.classList.add('visible');
+        });
+
+        item.addEventListener('mouseleave', () => {
+            workList.classList.remove('has-hover');
+            items.forEach(li => li.classList.remove('dimmed'));
+            previewPanel.classList.remove('visible');
         });
     });
 })();

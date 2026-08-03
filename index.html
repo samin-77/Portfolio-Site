@@ -45,7 +45,6 @@
     <!-- Custom Cursor -->
     <div class="cursor"></div>
     <div class="cursor-text">View</div>
-    <div class="cursor-project-image"></div>
 
     <!-- Hamburger Menu Button -->
     <div class="btn-hamburger">
@@ -82,40 +81,44 @@
     <div data-barba="container" data-barba-namespace="home">
     <!-- ==================== HERO SECTION ==================== -->
     <section class="hero">
-        <!-- Left: Location -->
-        <div class="hero-left">
-            <p class="location-text">
+        <!-- Hero Nav Bar -->
+        <div class="hero-nav">
+            <div class="hero-nav-left">
+                <span class="hero-nav-copyright">&copy;</span> Code by <strong>Ishfak Mahbub Samin</strong>
+            </div>
+            <div class="hero-nav-right">
+                <a href="work.html">Work</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+
+        <!-- Full-bleed Photo -->
+        <div class="hero-photo">
+            <img src="assets/images/profile.webp" alt="Ishfak Mahbub Samin">
+        </div>
+
+        <!-- Floating Location Badge -->
+        <div class="hero-location">
+            <div class="hero-location-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="hero-location-text">
                 <span>Located</span>
                 <span>in</span>
                 <span>Bangladesh</span>
-            </p>
-        </div>
-
-        <!-- Center: Photo -->
-        <div class="hero-center">
-            <div class="hero-photo">
-                <img src="assets/images/profile.webp" alt="Ishfak Mahbub Samin">
             </div>
         </div>
 
-        <!-- Right: Tagline -->
-        <div class="hero-right">
-            <div class="hero-tagline">
-                <p>Computer Science</p>
-                <p>& Engineering Student</p>
-                <p class="tagline-divider">|</p>
-                <p>Full-Stack Developer</p>
-                <p class="tagline-divider">|</p>
-                <p>AI/ML & Software</p>
-                <p>Engineering Enthusiast</p>
-            </div>
+        <!-- Floating Tagline -->
+        <div class="hero-tagline">
+            <p>Full-Stack Developer</p>
+            <p>& AI/ML Enthusiast</p>
         </div>
 
-        <!-- Bottom: Name -->
-        <div class="hero-bottom">
-            <div class="hero-name-track">
-                <h1 class="hero-name">Ishfak Mahbub Samin</h1>
-            </div>
+        <!-- Giant Name -->
+        <div class="hero-name-wrap">
+            <h1 class="hero-name">Ishfak Mahbub Samin</h1>
         </div>
     </section>
 
@@ -139,43 +142,48 @@
         <div class="work-container">
             <p class="section-label">Recent work</p>
             <ul class="work-list">
-                <li>
+                <li data-image="assets/images/project%201/screenshot-1.webp">
                     <a href="work1.html">
                         <span class="work-title">BRACU CSE Playlist Portal</span>
                         <span class="work-category">Full Stack Development</span>
                     </a>
                 </li>
-                <li>
+                <li data-image="assets/images/project%202/screenshot-1.webp">
                     <a href="work2.html">
                         <span class="work-title">TactIQ – FIFA World Cup 2026</span>
                         <span class="work-category">Full Stack Development</span>
                     </a>
                 </li>
-                <li>
+                <li data-image="assets/images/project%203/screenshot-1.webp">
                     <a href="work3.html">
                         <span class="work-title">Global Treasure Hunt</span>
                         <span class="work-category">Web Application</span>
                     </a>
                 </li>
-                <li>
+                <li data-image="assets/images/project%204/screenshot-1.webp">
                     <a href="work4.html">
                         <span class="work-title">Library Platform</span>
                         <span class="work-category">Full Stack Development</span>
                     </a>
                 </li>
-                <li>
+                <li data-image="assets/images/project%205/screenshot-1.webp">
                     <a href="work5.html">
                         <span class="work-title">Weather App</span>
                         <span class="work-category">Frontend Development</span>
                     </a>
                 </li>
-                <li>
+                <li data-image="assets/images/project%206/screenshot-1.webp">
                     <a href="work6.html">
                         <span class="work-title">Car Rental Platform</span>
                         <span class="work-category">Full Stack Application</span>
                     </a>
                 </li>
             </ul>
+            <!-- Fixed Preview Panel -->
+            <div class="work-preview-panel">
+                <div class="work-preview-image"></div>
+                <div class="work-preview-btn">View</div>
+            </div>
         </div>
     </section>
 
@@ -247,44 +255,43 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
-        <div class="footer-wave">
-            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M0 120V60C240 20 480 0 720 20C960 40 1200 80 1440 60V120H0Z" fill="#1C1D20"/>
-            </svg>
-        </div>
-        <div class="footer-content">
-            <div class="footer-top">
-                <div class="footer-arrow">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <polyline points="2.77 0 12 0 12 9.23" stroke="currentColor" stroke-width="1.5"/>
-                        <line x1="12" y1="0" x2="0" y2="12" stroke="currentColor" stroke-width="1.5"/>
-                    </svg>
+        <div class="footer-inner">
+            <!-- Heading Row -->
+            <div class="footer-heading-row">
+                <div class="footer-heading-left">
+                    <div class="footer-profile-circle">
+                        <img src="assets/images/profile.webp" alt="Ishfak Mahbub Samin">
+                    </div>
+                    <h2 class="footer-cta">
+                        <span>Let's work</span>
+                        <span>together</span>
+                    </h2>
                 </div>
-                <h2 class="footer-cta">
-                    <span class="footer-avatar"><img src="assets/images/profile.webp" alt="Samin"></span>
-                    Let's work together
-                </h2>
+                <a href="contact.html" class="footer-circle-btn">Get in touch</a>
             </div>
-            <div class="footer-btn-wrap">
-                <a href="contact.html" class="btn-get-in-touch">Get in touch</a>
+
+            <!-- Divider -->
+            <div class="footer-divider"></div>
+
+            <!-- Contact Pills -->
+            <div class="footer-pills">
+                <a href="mailto:saminmahbub19@gmail.com" class="footer-pill">saminmahbub19@gmail.com</a>
             </div>
-            <div class="footer-email">
-                <a href="mailto:saminmahbub19@gmail.com">saminmahbub19@gmail.com</a>
-            </div>
+
+            <!-- Bottom Meta -->
             <div class="footer-bottom">
-                <div class="footer-meta">
-                    <div>
-                        <span class="footer-label">Version</span>
-                        <span>2026 © Edition</span>
-                    </div>
-                    <div>
-                        <span class="footer-label">Local time</span>
-                        <span id="timeSpan">--:-- PM BST</span>
-                    </div>
+                <div class="footer-meta-item">
+                    <span class="footer-meta-label">Version</span>
+                    <span class="footer-meta-value">2026 &copy; Edition</span>
                 </div>
-                <div class="footer-socials">
-                    <span class="footer-label">Socials</span>
-                    <div class="footer-socials-links">
+                <div class="footer-meta-item">
+                    <span class="footer-meta-label">Local time</span>
+                    <span class="footer-meta-value" id="timeSpan">--:-- PM BST</span>
+                </div>
+                <div class="footer-meta-spacer"></div>
+                <div class="footer-meta-item">
+                    <span class="footer-meta-label">Socials</span>
+                    <div class="footer-meta-socials">
                         <a href="https://www.linkedin.com/in/ishfak-samin-dev/" target="_blank">LinkedIn</a>
                         <a href="https://www.instagram.com/icepiper._.77/" target="_blank">Instagram</a>
                         <a href="https://www.facebook.com/ishfak.mahbub.samin" target="_blank">Facebook</a>
